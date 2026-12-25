@@ -1,745 +1,945 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>A Yadav</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Portfolio of A Yadav — Robotics Researcher working on soft-shell robotic manipulation, computer vision, spatial AI, and systems engineering at Rutgers University."
+    />
+    <meta name="theme-color" content="#070b14" id="theme-color" />
+    <title>A Yadav — Robotics Researcher</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap"
-      rel="stylesheet"
-    />
 
     <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              "portfolio-dark":       "#0f172a",
-              "portfolio-darker":     "#0a1120",
-              "portfolio-accent":     "#3b82f6",
-              "portfolio-accent-dark":"#1d4ed8",
-            },
-            fontFamily: {
-              inter: ["Inter", "sans-serif"],
-            },
-          },
-        },
-      };
+      // Apply the saved (or system) theme before first paint to prevent flashing.
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+          document.documentElement.dataset.theme =
+            stored === "light" || stored === "dark" ? stored : prefersLight ? "light" : "dark";
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
     </script>
 
-    <style>
-      html { scroll-behavior: smooth; }
-
-      body {
-        font-family: "Inter", sans-serif;
-        background-color: #0a1120;
-        background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%233b82f6' fill-opacity='0.05'%3E%3Ccircle cx='2[...]
-      }
-
-      /* ── cards ── */
-      .project-box {
-        background: rgba(255,255,255,0.05);
-        border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 0.75rem;
-        transition: all 0.3s ease;
-      }
-      .project-box:hover {
-        transform: translateY(-4px) scale(1.015);
-        border-color: #3b82f6;
-        box-shadow: 0 8px 24px rgba(59,130,246,0.25);
-      }
-
-      /* ── sidebar ── */
-      .sidebar {
-        background: linear-gradient(180deg, #0f172a 0%, #0a1120 100%);
-      }
-      .nav-link { transition: all 0.25s ease; }
-      .nav-link:hover {
-        background-color: rgba(59,130,246,0.18);
-        color: #3b82f6;
-      }
-      .active-link {
-        background-color: rgba(59,130,246,0.35) !important;
-        color: #fff !important;
-      }
-
-      /* ── pill tags ── */
-      .tag {
-        display: inline-block;
-        background: rgba(59,130,246,0.12);
-        border: 1px solid rgba(59,130,246,0.32);
-        color: #93c5fd;
-        font-size: 0.7rem;
-        font-weight: 500;
-        padding: 0.12rem 0.5rem;
-        border-radius: 9999px;
-        letter-spacing: 0.02em;
-        white-space: nowrap;
-      }
-
-      /* ── job cards ── */
-      .job-box {
-        background: rgba(255,255,255,0.04);
-        border-left: 3px solid #3b82f6;
-        border-radius: 0.5rem;
-        padding: 1.25rem 1.5rem;
-        margin-bottom: 1.25rem;
-      }
-
-      /* ── highlighted numbers ── */
-      .metric { color: #60a5fa; font-weight: 600; }
-
-      /* ── section divider label ── */
-      .section-sub {
-        color: #4b5563;
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        margin-bottom: 1.5rem;
-      }
-
-      /* ── skill grid ── */
-      .skill-group { margin-bottom: 0.85rem; }
-      .skill-group-label {
-        font-size: 0.65rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: #4b5563;
-        margin-bottom: 0.4rem;
-      }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
   </head>
 
-  <body class="h-screen flex text-gray-200">
+  <body id="top">
+    <!-- Inline icon sprite -->
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-github" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" />
+      </symbol>
+      <symbol id="icon-linkedin" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+      </symbol>
+      <symbol id="icon-npm" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M0 7.334v8h6.666v1.332H12v-1.332h12v-8H0zm6.666 6.664H5.334v-4H3.999v4H1.335V8.667h5.331v5.331zm4 0v1.336H8.001V8.667h5.334v5.332h-2.669v-.001zm12.001 0h-1.33v-4h-1.336v4h-1.335v-4h-1.33v4h-2.671V8.667h8.002v5.331zM10.665 10H12v2.667h-1.335V10z" />
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3.5 7 8.5 6 8.5-6" />
+        </g>
+      </symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18" />
+          <ellipse cx="12" cy="12" rx="4.2" ry="9" />
+        </g>
+      </symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17 17 7M9 7h8v8" />
+        </g>
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </g>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </g>
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </g>
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+      </symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </g>
+      </symbol>
+    </svg>
 
-    <!-- mobile hamburger -->
-    <button id="mobile-menu-btn"
-      class="md:hidden fixed top-5 left-5 z-40 p-3 bg-portfolio-darker rounded border border-gray-700 text-white shadow-lg focus:outline-none">
-      <i class="fa-solid fa-bars text-xl"></i>
-    </button>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- ═══════════════════════════════ SIDEBAR ════════════════════════════[...]
-    <aside id="sidebar"
-      class="w-full md:w-1/3 fixed md:sticky top-0 left-0 h-screen z-50 sidebar text-white p-7 overflow-y-auto shadow-xl
-              transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
-
-      <button id="close-menu-btn"
-        class="md:hidden absolute top-6 right-7 text-gray-400 hover:text-white text-3xl focus:outline-none">
-        <i class="fa-solid fa-xmark"></i>
+    <!-- Mobile top bar -->
+    <header class="mobile-bar">
+      <span class="mobile-bar__brand">A Yadav</span>
+      <button
+        id="menu-btn"
+        class="icon-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-controls="sidebar"
+        aria-expanded="false"
+      >
+        <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
       </button>
+    </header>
 
-      <!-- name + tagline -->
-      <div class="mb-8 mt-8 md:mt-0">
-        <h1 class="text-3xl font-bold tracking-wide leading-tight">A Yadav</h1>
-        <p class="mt-2 text-base font-semibold text-blue-400 leading-snug">
-          Computer Vision &bull; Systems Eng &bull; XR &bull; Math
-        </p>
-        <p class="mt-3 text-xs text-gray-400 leading-relaxed">
-          CS &amp; Math @ Rutgers University &mdash; building low-latency
-          perception pipelines, real-time simulation, and spatial&nbsp;AI
-          infrastructure.
-        </p>
-      </div>
+    <div id="backdrop" class="backdrop" aria-hidden="true"></div>
 
-      <!-- education -->
-      <div class="mb-7">
-        <p class="skill-group-label">Education</p>
-        <p class="text-sm font-semibold text-gray-200">Rutgers University</p>
-        <p class="text-xs text-gray-400 mt-0.5">B.S. Computer Science &amp; Mathematics</p>
-        <p class="text-xs text-gray-500 mt-0.5">Dec 2027</p>
-      </div>
-
-      <!-- links -->
-      <div class="mb-7">
-        <p class="skill-group-label">Find me on</p>
-        <div class="flex space-x-4 text-xl mb-3">
-          <a href="https://github.com/ayadav348" target="_blank"
-            class="hover:text-portfolio-accent transition-colors" title="GitHub">
-            <i class="fab fa-github"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/aaravayadav/" target="_blank"
-            class="hover:text-portfolio-accent transition-colors" title="LinkedIn">
-            <i class="fab fa-linkedin"></i>
-          </a>
-          <a href="https://www.npmjs.com/package/git-vector" target="_blank"
-            class="hover:text-portfolio-accent transition-colors" title="npm &mdash; git-vector">
-            <i class="fab fa-npm"></i>
-          </a>
-        </div>
-        <p class="text-xs text-gray-400">
-          <a href="mailto:aaravayadav@outlook.com"
-            class="underline hover:text-portfolio-accent">aaravayadav@outlook.com</a>
-        </p>
-      </div>
-
-      <!-- skills -->
-      <div class="mb-7">
-        <p class="skill-group-label">Skills</p>
-
-        <div class="skill-group">
-          <p class="skill-group-label" style="color:#374151">Languages</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="tag">C++</span><span class="tag">Python</span>
-            <span class="tag">GLSL</span><span class="tag">C#</span>
-            <span class="tag">Java</span><span class="tag">Bash</span>
-            <span class="tag">SQL</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <p class="skill-group-label" style="color:#374151">Libraries / Frameworks</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="tag">OpenCV</span><span class="tag">Eigen3</span>
-            <span class="tag">PyTorch</span><span class="tag">TensorRT</span>
-            <span class="tag">FastAPI</span><span class="tag">pgvector</span>
-            <span class="tag">PyArrow</span><span class="tag">OpenXR</span>
-            <span class="tag">Godot</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <p class="skill-group-label" style="color:#374151">Systems &amp; Tools</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="tag">Git</span><span class="tag">CMake</span>
-            <span class="tag">Docker</span><span class="tag">Linux</span>
-            <span class="tag">Proxmox</span><span class="tag">Ollama</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <p class="skill-group-label" style="color:#374151">Research Domains</p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="tag">Computer Vision</span>
-            <span class="tag">IPM</span>
-            <span class="tag">MOT</span>
-            <span class="tag">State Estimation</span>
-            <span class="tag">Sensor Fusion</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- nav -->
-      <nav>
-        <p class="skill-group-label">Sections</p>
-        <ul class="space-y-0.5">
-          <li><a href="#experience"      class="block py-1.5 px-3 rounded nav-link text-xs">Work Experience</a></li>
-          <li><a href="#git-vector"      class="block py-1.5 px-3 rounded nav-link text-xs">git-vector</a></li>
-          <li><a href="#bev-tracking"    class="block py-1.5 px-3 rounded nav-link text-xs">BEV Tracking Pipeline</a></li>
-          <li><a href="#spatial-telemetry" class="block py-1.5 px-3 rounded nav-link text-xs">Spatial Telemetry Engine</a></li>
-          <li><a href="#driving-sim"     class="block py-1.5 px-3 rounded nav-link text-xs">Shader Driving Simulator</a></li>
-          <li><a href="#vr-whiteboard"   class="block py-1.5 px-3 rounded nav-link text-xs">VR Whiteboard</a></li>
-          <li><a href="#down-to-the-wire" class="block py-1.5 px-3 rounded nav-link text-xs">Down To The Wire</a></li>
-          <li><a href="#canon-physics-demo" class="block py-1.5 px-3 rounded nav-link text-xs">Canon Physics Demo</a></li>
-          <li><a href="#websites"        class="block py-1.5 px-3 rounded nav-link text-xs">Websites &amp; Tools</a></li>
-          <li><a href="#projects"        class="block py-1.5 px-3 rounded nav-link text-xs">More Projects</a></li>
-          <li><a href="#activities"      class="block py-1.5 px-3 rounded nav-link text-xs">Activities</a></li>
-        </ul>
-      </nav>
-    </aside>
-
-    <!-- ═══════════════════════════════ MAIN ═════════════════════════════[...]
-    <main id="main-scroll" class="w-full md:w-2/3 h-screen overflow-y-auto p-6 pt-20 md:p-10 md:pt-10">
-
-      <!-- ── WORK EXPERIENCE ── -->
-      <section id="experience" class="mb-16">
-        <h2 class="text-3xl font-bold mb-1 text-white">Work Experience</h2>
-        <p class="section-sub">Industry</p>
-
-        <!-- Reliance Jio -->
-        <div class="job-box">
-          <div class="mb-2">
-            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <span class="text-base font-semibold text-white">AI/ML Software Engineer Intern</span>
-              <span class="text-portfolio-accent font-medium text-sm">@ Reliance Jio</span>
+    <div class="layout">
+      <!-- ═══════════════════════════ SIDEBAR ═══════════════════════════ -->
+      <aside id="sidebar" class="sidebar" aria-label="Profile and navigation">
+        <div class="sidebar__head">
+          <div class="sidebar__topline">
+            <p class="eyebrow">Portfolio</p>
+            <div class="sidebar__actions">
+              <button
+                id="theme-toggle"
+                class="icon-btn"
+                type="button"
+                aria-label="Switch to light theme"
+                title="Toggle color theme"
+              >
+                <svg class="icon theme-icon theme-icon--sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+                <svg class="icon theme-icon theme-icon--moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+              </button>
+              <button id="close-btn" class="icon-btn sidebar__close" type="button" aria-label="Close navigation menu">
+                <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+              </button>
             </div>
-            <p class="text-gray-500 text-xs mt-0.5">June 2026 &ndash; July 2026</p>
           </div>
-          <div class="flex flex-wrap gap-1.5 mb-3">
-            <span class="tag">Python</span><span class="tag">PyTorch</span>
-            <span class="tag">pgvector</span><span class="tag">FastAPI</span>
-            <span class="tag">PostgreSQL</span><span class="tag">libvirt</span>
+
+          <h1 class="sidebar__name">A Yadav</h1>
+          <p class="sidebar__role">Robotics Researcher</p>
+          <p class="sidebar__tagline">Computer Vision <span aria-hidden="true">·</span> Systems Engineering <span aria-hidden="true">·</span> XR <span aria-hidden="true">·</span> Math</p>
+          <p class="sidebar__bio">
+            I am a robotics researcher studying CS &amp; Math at Rutgers University, focused on
+            soft-shell robotic manipulation, low-latency perception pipelines, real-time
+            simulation, and spatial&nbsp;AI infrastructure.
+          </p>
+        </div>
+
+        <!-- contact -->
+        <section class="sidebar__block" aria-labelledby="contact-label">
+          <h2 id="contact-label" class="label">Find me on</h2>
+          <div class="social-row">
+            <a class="icon-btn" href="https://github.com/ayadav348" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)" title="GitHub">
+              <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+            </a>
+            <a class="icon-btn" href="https://www.linkedin.com/in/aaravayadav/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new tab)" title="LinkedIn">
+              <svg class="icon" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
+            </a>
+            <a class="icon-btn" href="https://www.npmjs.com/package/git-vector" target="_blank" rel="noopener noreferrer" aria-label="npm — git-vector (opens in new tab)" title="npm — git-vector">
+              <svg class="icon" aria-hidden="true"><use href="#icon-npm"></use></svg>
+            </a>
           </div>
-          <ul class="space-y-2 text-gray-300 text-sm">
-            <li class="flex gap-2">
-              <span class="text-blue-400 shrink-0 mt-0.5">&#x25B8;</span>
-              Improved data infrastructure throughput across an enterprise network by engineering
-              async multi-threaded backend workers and optimizing tensor transformations inside
-              isolated libvirt bridge topologies.
-            </li>
-            <li class="flex gap-2">
-              <span class="text-blue-400 shrink-0 mt-0.5">&#x25B8;</span>
-              Cut database query latency on large telemetry datasets by optimizing pgvector spatial
-              distance queries and moving embedding generation in-process to eliminate model loading
-              overhead.
-            </li>
+          <a class="email-link" href="mailto:aaravayadav@outlook.com">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-mail"></use></svg>
+            aaravayadav@outlook.com
+          </a>
+        </section>
+
+        <!-- nav -->
+        <nav class="sidebar__block" aria-label="Sections">
+          <h2 class="label">Sections</h2>
+          <ul class="nav-list">
+            <li><a href="#research" class="nav-link">Research</a></li>
+            <li><a href="#experience" class="nav-link">Work Experience</a></li>
+            <li><a href="#git-vector" class="nav-link">git-vector</a></li>
+            <li><a href="#bev-tracking" class="nav-link">BEV Tracking Pipeline</a></li>
+            <li><a href="#spatial-telemetry" class="nav-link">Spatial Telemetry Engine</a></li>
+            <li><a href="#driving-sim" class="nav-link">Shader Driving Simulator</a></li>
+            <li><a href="#vr-whiteboard" class="nav-link">VR Whiteboard</a></li>
+            <li><a href="#down-to-the-wire" class="nav-link">Down To The Wire</a></li>
+            <li><a href="#canon-physics-demo" class="nav-link">Canon Physics Demo</a></li>
+            <li><a href="#websites" class="nav-link">Websites &amp; Tools</a></li>
+            <li><a href="#projects" class="nav-link">More Projects</a></li>
+            <li><a href="#activities" class="nav-link">Activities</a></li>
           </ul>
-        </div>
+        </nav>
 
-        <!-- Outreach VR -->
-        <div class="job-box">
-          <div class="mb-2">
-            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <span class="text-base font-semibold text-white">Software Engineer</span>
-              <span class="text-portfolio-accent font-medium text-sm">@ Outreach VR</span>
-            </div>
-            <p class="text-gray-500 text-xs mt-0.5">May 2026 &ndash; Present &middot; Remote</p>
-          </div>
-          <div class="flex flex-wrap gap-1.5 mb-3">
-            <span class="tag">OpenXR</span><span class="tag">GLSL</span>
-            <span class="tag">C#</span><span class="tag">VR</span>
-          </div>
-          <ul class="space-y-2 text-gray-300 text-sm">
-            <li class="flex gap-2">
-              <span class="text-blue-400 shrink-0 mt-0.5">&#x25B8;</span>
-              Optimized graphics rendering for a multiplayer VR game to maintain a stable frame rate
-              under peak physics load.
-            </li>
-          </ul>
-        </div>
-      </section>
+        <!-- education -->
+        <section class="sidebar__block" aria-labelledby="education-label">
+          <h2 id="education-label" class="label">Education</h2>
+          <p class="edu-school">Rutgers University</p>
+          <p class="edu-degree">B.S. Computer Science &amp; Mathematics</p>
+          <p class="edu-date">Dec 2028 &middot; GPA 3.7</p>
+        </section>
 
-      <!-- ── GIT-VECTOR ── -->
-      <section id="git-vector" class="mb-16">
-        <h2 class="text-3xl font-bold mb-1 text-white">git-vector</h2>
-        <p class="section-sub">Open Source &middot; CLI &middot; npm</p>
-        <div class="project-box p-6">
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag">Node.js</span>
-              <span class="tag">CLI</span>
-              <span class="tag">npm</span>
-              <span class="tag">Open Source</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <a href="https://www.npmjs.com/package/git-vector" target="_blank"
-                class="text-portfolio-accent hover:text-blue-300 transition-colors text-2xl" title="View on npm">
-                <i class="fab fa-npm"></i>
-              </a>
-              <a href="https://github.com/ayadav348/git-vector" target="_blank"
-                class="text-portfolio-accent hover:text-blue-300 transition-colors text-xl" title="View on GitHub">
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-          </div>
-          <p class="text-gray-300 text-sm leading-relaxed mb-5">
-            A personal open-source CLI tool for tracking and diffing state across multiple git
-            repositories at once. Useful when working across large monorepo-style setups or
-            collections of related repos &mdash; run a single command to see uncommitted changes,
-            branch divergence, and sync status everywhere. Built with hardened subprocess execution
-            via <code class="bg-white/10 px-1 rounded text-xs">execFileAsync</code> to prevent
-            shell injection.
-          </p>
-          <div class="flex items-center gap-2 text-xs text-gray-500">
-            <i class="fab fa-npm text-red-400"></i>
-            <span>Published on npm &middot; 800+ downloads</span>
-          </div>
-        </div>
-      </section>
+        <!-- skills -->
+        <section class="sidebar__block" aria-labelledby="skills-label">
+          <h2 id="skills-label" class="label">Skills</h2>
 
-      <!-- ── BEV TRACKING PIPELINE ── -->
-      <section id="bev-tracking" class="mb-16">
-        <h2 class="text-3xl font-bold mb-1 text-white">Sim-to-Real Bird&rsquo;s Eye View Tracking Pipeline</h2>
-        <p class="section-sub">Computer Vision &middot; State Estimation &middot; C++</p>
-        <div class="project-box p-6">
-          <video controls class="w-full mb-5 rounded-lg shadow-lg">
-            <source src="Spatial_Bev_Pipeline_Demo.mp4#t=9" type="video/mp4" />
-          </video>
-          <div class="flex flex-wrap gap-1.5 mb-4">
-            <span class="tag">C++</span><span class="tag">OpenCV</span>
-            <span class="tag">Eigen3</span><span class="tag">PyTorch</span>
-            <span class="tag">Kalman Filter</span><span class="tag">Waymo Dataset</span>
-            <span class="tag">June 2025 &ndash; Present</span>
+          <div class="skill-group">
+            <h3 class="skill-group__label">Languages</h3>
+            <ul class="tag-list">
+              <li class="tag">C++</li><li class="tag">Python</li><li class="tag">GLSL</li>
+              <li class="tag">C#</li><li class="tag">Java</li><li class="tag">Bash</li><li class="tag">SQL</li>
+              <li class="tag">JavaScript</li><li class="tag">HTML</li>
+            </ul>
           </div>
-          <p class="text-gray-300 text-sm mb-5 leading-relaxed">
-            A real-time C++ pipeline that transforms a monocular camera feed into a top-down bird's
-            eye view and tracks multiple objects across frames. Uses Inverse Perspective Mapping with
-            pre-computed look-up tables for fast perspective correction, a fixed-size Eigen-based
-            Kalman Filter for smooth multi-object tracking through occlusions, and full pinhole
-            camera calibration validated against the Waymo Open Dataset.
-          </p>
-          <a href="https://github.com/ayadav348/spatial-bev-pipeline" target="_blank"
-            class="inline-flex items-center gap-2 text-portfolio-accent hover:text-blue-300 text-sm font-medium transition-colors">
-            <i class="fab fa-github"></i> View on GitHub
-          </a>
-        </div>
-      </section>
 
-      <!-- ── SPATIAL TELEMETRY ENGINE ── -->
-      <section id="spatial-telemetry" class="mb-16">
-        <h2 class="text-3xl font-bold mb-1 text-white">Spatial Telemetry Engine</h2>
-        <p class="section-sub">Retrieval-Augmented AV Logs &middot; Vector DB &middot; Python</p>
-        <div class="project-box p-6">
-          <div class="flex flex-wrap gap-1.5 mb-4">
-            <span class="tag">FastAPI</span><span class="tag">PostgreSQL</span>
-            <span class="tag">pgvector</span><span class="tag">Ollama</span>
-            <span class="tag">SentenceTransformers</span>
-            <span class="tag">nuScenes</span><span class="tag">Waymo</span>
-            <span class="tag">June 2025 &ndash; Present</span>
+          <div class="skill-group">
+            <h3 class="skill-group__label">Libraries / Frameworks</h3>
+            <ul class="tag-list">
+              <li class="tag">OpenCV</li><li class="tag">Eigen3</li><li class="tag">PyTorch</li>
+              <li class="tag">TensorRT</li><li class="tag">FastAPI</li><li class="tag">pgvector</li>
+              <li class="tag">PyArrow</li><li class="tag">OpenXR</li><li class="tag">Godot</li>
+              <li class="tag">Hydra</li>
+            </ul>
           </div>
-          <p class="text-gray-300 text-sm mb-5 leading-relaxed">
-            A FastAPI + PostgreSQL backend that ingests raw autonomous vehicle sensor logs from
-            nuScenes and Waymo, embeds spatial-temporal state vectors (camera extrinsics, ego
-            kinematics, 3D bounding boxes) using an in-process SentenceTransformer, and indexes
-            them with pgvector for fast similarity search. Designed for querying "what was happening
-            near this location at this time" across large AV datasets.
-          </p>
-          <a href="https://github.com/ayadav348/spatial-telemetry-engine" target="_blank"
-            class="inline-flex items-center gap-2 text-portfolio-accent hover:text-blue-300 text-sm font-medium transition-colors">
-            <i class="fab fa-github"></i> View on GitHub
-          </a>
-        </div>
-      </section>
 
-      <!-- ── DRIVING SIM ── -->
-      <section id="driving-sim" class="mb-16">
-        <h2 class="text-3xl font-bold mb-1 text-white">Shader-Based Speed Perception Driving Simulator</h2>
-        <p class="section-sub">GLSL &middot; Godot &middot; Perceptual Research</p>
-        <div class="project-box p-6">
-          <video controls class="w-full mb-5 rounded-lg shadow-lg">
-            <source src="drivingsim.mp4" type="video/mp4" />
-          </video>
-          <div class="flex flex-wrap gap-1.5 mb-4">
-            <span class="tag">Godot</span><span class="tag">GDScript</span>
-            <span class="tag">GLSL</span><span class="tag">Vertex Shaders</span>
-            <span class="tag">Fragment Shaders</span><span class="tag">Dec 2025</span>
+          <div class="skill-group">
+            <h3 class="skill-group__label">Systems &amp; Tools</h3>
+            <ul class="tag-list">
+              <li class="tag">Git</li><li class="tag">CMake</li><li class="tag">Docker</li>
+              <li class="tag">Linux</li><li class="tag">Proxmox</li><li class="tag">Ollama</li>
+              <li class="tag">CUDA</li><li class="tag">AI Agents</li>
+            </ul>
           </div>
-          <p class="text-gray-300 text-sm leading-relaxed">
-            A driving simulator built in Godot that uses custom GLSL vertex and fragment shaders to
-            warp the peripheral field of view, creating a strong sense of speed without any
-            physics-based velocity change. Tested with a Logitech steering wheel and pedals to
-            validate the perceptual effect under realistic driving input.
-          </p>
-        </div>
-      </section>
 
-      <!-- ── VR WHITEBOARD ── -->
-      <section id="vr-whiteboard" class="mb-16">
-        <h2 class="text-3xl font-bold mb-1 text-white">VR Whiteboard</h2>
-        <p class="section-sub">XR &middot; Unity &middot; Azure DevOps</p>
-        <div class="project-box p-6">
-          <video controls class="w-full mb-5 rounded-lg shadow-lg">
-            <source src="vrwhiteboard.mp4" type="video/mp4" />
-          </video>
-          <div class="flex flex-wrap gap-1.5 mb-4">
-            <span class="tag">Unity</span><span class="tag">C#</span>
-            <span class="tag">OpenXR</span><span class="tag">Oculus</span>
-            <span class="tag">Azure DevOps</span><span class="tag">Aug 2025</span>
+          <div class="skill-group">
+            <h3 class="skill-group__label">Research Domains</h3>
+            <ul class="tag-list">
+              <li class="tag">Robotics</li><li class="tag">Computer Vision</li>
+              <li class="tag">Autonomous Vehicles</li><li class="tag">Multi-Object Tracking</li>
+              <li class="tag">State Estimation</li><li class="tag">Diffusion Policy</li>
+              <li class="tag">Sensor Fusion</li>
+            </ul>
           </div>
-          <p class="text-gray-300 text-sm leading-relaxed">
-            An immersive VR drawing and note-taking app built in Unity with OpenXR, deployable on
-            standalone headsets. Features real-time line smoothing via pixel interpolation for
-            natural-feeling strokes, with an Azure DevOps CI/CD pipeline handling automated builds
-            and regression tests.
-          </p>
-        </div>
-      </section>
+        </section>
+      </aside>
 
-      <!-- ── DOWN TO THE WIRE ── -->
-      <section id="down-to-the-wire" class="mb-16">
-        <h2 class="text-3xl font-bold mb-1 text-white">Down To The Wire</h2>
-        <p class="section-sub">Multiplayer FPS &middot; Godot</p>
-        <div class="project-box p-6">
-          <video controls class="w-full mb-5 rounded-lg shadow-lg">
-            <source src="dtw.mp4" type="video/mp4" />
-          </video>
-          <div class="flex flex-wrap gap-1.5 mb-4">
-            <span class="tag">Godot</span><span class="tag">GDScript</span>
-            <span class="tag">Multiplayer</span><span class="tag">Networking</span>
-          </div>
-          <p class="text-gray-300 text-sm">
-            Multiplayer first-person shooter built with Godot Engine, featuring networked player
-            movement, hit detection, and real-time game state synchronization.
-          </p>
-        </div>
-      </section>
+      <!-- ═══════════════════════════ MAIN ═══════════════════════════ -->
+      <main id="main" class="main" tabindex="-1">
+        <div class="content">
+          <!-- ── RESEARCH ── -->
+          <section id="research" class="section" aria-labelledby="research-title">
+            <header class="section-head">
+              <p class="section-eyebrow">Soft-Shell Robotic Manipulation &amp; Vision</p>
+              <h2 id="research-title" class="section-title">Research</h2>
+            </header>
 
-      <!-- ── CANON PHYSICS DEMO ── -->
-      <section id="canon-physics-demo" class="mb-16">
-        <h2 class="text-3xl font-bold mb-1 text-white">Canon Physics Demo</h2>
-        <p class="section-sub">WebGL &middot; Three.js &middot; Interactive</p>
-        <div class="project-box p-6">
-          <div class="flex flex-wrap gap-1.5 mb-4">
-            <span class="tag">JavaScript</span><span class="tag">Three.js</span>
-            <span class="tag">WebGL</span><span class="tag">dat.GUI</span>
-          </div>
-          <p class="text-gray-300 text-sm mb-5">
-            4-camera split-screen WebGL physics simulation featuring two player-controlled cannons
-            (WASD + IJKL), elastic cannonball collision detection, explosion particle systems, and
-            real-time dat.GUI controls for angle, speed, and firing.
-          </p>
-          <a href="CanonPhysicsSimulation/index.html" target="_blank"
-            class="inline-block bg-portfolio-accent hover:bg-portfolio-accent-dark text-white font-semibold py-3 px-6 rounded-lg transition-colors shadow-lg">
-            <i class="fa-solid fa-play mr-2"></i> Play Now!
-          </a>
-        </div>
-      </section>
+            <article class="card job-card">
+              <div class="card-head">
+                <h3 class="card-title">Soft-Shell Robotic Manipulation &amp; Vision</h3>
+                <p class="card-meta">
+                  <span class="org">In Progress</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Present</span>
+                </p>
+              </div>
+              <ul class="tag-list tag-list--spaced">
+                <li class="tag tag--accent">Robotics</li>
+                <li class="tag tag--accent">Computer Vision</li>
+                <li class="tag tag--accent">Soft Robotics</li>
+                <li class="tag tag--accent">FoundationPose</li>
+                <li class="tag tag--accent">Manipulation</li>
+              </ul>
+              <ul class="bullets">
+                <li>
+                  Developing an end-to-end robotic manipulation system integrating a
+                  low-negative-pressure soft hemispherical shell gripper with a robotic arm (arm3)
+                  and computer vision (FoundationPose and real-time tracking).
+                </li>
+                <li>
+                  Structuring implementation incrementally from static object pick-and-place to
+                  dynamic tracking and grasping of moving targets on a conveyor belt, leveraging
+                  compliant shell mechanics for delicate and irregular objects.
+                </li>
+              </ul>
+            </article>
+          </section>
 
-      <!-- ── WEBSITES & TOOLS ── -->
-      <section id="websites" class="mb-16">
-        <h2 class="text-3xl font-bold mb-1 text-white">Websites &amp; Tools</h2>
-        <p class="section-sub">Published &amp; Deployed</p>
-        <div class="grid gap-5">
+          <!-- ── WORK EXPERIENCE ── -->
+          <section id="experience" class="section" aria-labelledby="experience-title">
+            <header class="section-head">
+              <p class="section-eyebrow">Industry</p>
+              <h2 id="experience-title" class="section-title">Work Experience</h2>
+            </header>
 
-          <div class="project-box p-6">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-semibold text-lg">RU Origami Club Website</span>
-              <div class="flex space-x-3">
-                <a href="https://www.ruorigamiclub.org" target="_blank"
-                  class="text-portfolio-accent hover:text-blue-300 text-xl transition-colors">
-                  <i class="fa-solid fa-globe"></i>
-                </a>
-                <a href="https://github.com/ayadav348/origamiclub" target="_blank"
-                  class="text-portfolio-accent hover:text-blue-300 text-xl transition-colors">
-                  <i class="fab fa-github"></i>
+            <article class="card job-card">
+              <div class="card-head">
+                <h3 class="card-title">AI/ML Software Engineer</h3>
+                <p class="card-meta">
+                  <span class="org">@ Reliance</span>
+                  <span aria-hidden="true">·</span>
+                  <span>May 2026 &ndash; July 2026</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Remote</span>
+                </p>
+              </div>
+              <ul class="tag-list tag-list--spaced">
+                <li class="tag tag--accent">C++</li><li class="tag tag--accent">Python</li>
+                <li class="tag tag--accent">pgvector</li><li class="tag tag--accent">FastAPI</li>
+                <li class="tag tag--accent">PostgreSQL</li><li class="tag tag--accent">libvirt</li>
+              </ul>
+              <ul class="bullets">
+                <li>
+                  Engineered a multi-threaded async telemetry ingestion engine in C++ processing
+                  high-dimensional spatial-temporal sensor vectors across virtualization topologies,
+                  scaling data throughput by 42% across network workloads serving 450M+ active users.
+                </li>
+                <li>
+                  Reduced pgvector query latency by 85% on high-dimensional telemetry logs by replacing
+                  remote embedding calls with vectorized batch operations and memory-mapped L2 cosine
+                  distance metrics.
+                </li>
+                <li>
+                  Cut model-loading overhead by staging high-dimensional sensor tensors in memory,
+                  eliminating I/O bottlenecks and bounding state-vector extraction to under 1ms under
+                  live data streams.
+                </li>
+              </ul>
+            </article>
+
+            <article class="card job-card">
+              <div class="card-head">
+                <h3 class="card-title">Software Engineer</h3>
+                <p class="card-meta">
+                  <span class="org">@ Outreach VR</span>
+                  <span aria-hidden="true">·</span>
+                  <span>May 2026 &ndash; Present</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Remote</span>
+                </p>
+              </div>
+              <ul class="tag-list tag-list--spaced">
+                <li class="tag tag--accent">OpenXR</li><li class="tag tag--accent">GLSL</li>
+                <li class="tag tag--accent">C#</li><li class="tag tag--accent">VR</li>
+              </ul>
+              <ul class="bullets">
+                <li>
+                  Optimized graphics rendering for a multiplayer VR game to maintain a stable frame rate
+                  under peak physics load.
+                </li>
+              </ul>
+            </article>
+          </section>
+
+          <!-- ── GIT-VECTOR ── -->
+          <section id="git-vector" class="section" aria-labelledby="git-vector-title">
+            <header class="section-head">
+              <p class="section-eyebrow">Open Source &middot; CLI &middot; npm</p>
+              <h2 id="git-vector-title" class="section-title">git-vector</h2>
+            </header>
+
+            <article class="card project-card">
+              <div class="card-top">
+                <ul class="tag-list">
+                  <li class="tag tag--accent">Node.js</li><li class="tag tag--accent">Bash</li>
+                  <li class="tag tag--accent">CLI</li><li class="tag tag--accent">npm</li>
+                  <li class="tag tag--accent">Open Source</li>
+                  <li class="tag tag--accent">June 2026 &ndash; Present</li>
+                </ul>
+                <div class="card-actions">
+                  <a class="icon-btn" href="https://www.npmjs.com/package/git-vector" target="_blank" rel="noopener noreferrer" aria-label="git-vector on npm (opens in new tab)" title="View on npm">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-npm"></use></svg>
+                  </a>
+                  <a class="icon-btn" href="https://github.com/ayadav348/git-vector" target="_blank" rel="noopener noreferrer" aria-label="git-vector on GitHub (opens in new tab)" title="View on GitHub">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  </a>
+                </div>
+              </div>
+              <p class="body-copy">
+                A personal open-source CLI tool for tracking and diffing state across multiple git
+                repositories at once. Useful when working across large monorepo-style setups or
+                collections of related repos &mdash; run a single command to see uncommitted changes,
+                branch divergence, and sync status everywhere. Built with hardened subprocess execution
+                via <code>execFileAsync</code> to prevent shell injection.
+              </p>
+              <p class="card-footnote">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-npm"></use></svg>
+                <span>Published on npm &middot; 800+ global installs</span>
+              </p>
+            </article>
+          </section>
+
+          <!-- ── BEV TRACKING PIPELINE ── -->
+          <section id="bev-tracking" class="section" aria-labelledby="bev-title">
+            <header class="section-head">
+              <p class="section-eyebrow">Computer Vision &middot; State Estimation &middot; C++</p>
+              <h2 id="bev-title" class="section-title">Sim-to-Real Bird&rsquo;s Eye View Tracking Pipeline</h2>
+            </header>
+
+            <article class="card project-card">
+              <figure class="media">
+                <video controls playsinline preload="metadata" aria-label="Demo of the BEV tracking pipeline">
+                  <source src="Spatial_Bev_Pipeline_Demo.mp4#t=9" type="video/mp4" />
+                </video>
+              </figure>
+              <ul class="tag-list tag-list--spaced">
+                <li class="tag tag--accent">C++</li><li class="tag tag--accent">OpenCV</li>
+                <li class="tag tag--accent">Eigen3</li><li class="tag tag--accent">PyTorch</li>
+                <li class="tag tag--accent">Kalman Filter</li><li class="tag tag--accent">Waymo Dataset</li>
+                <li class="tag tag--accent">June 2026 &ndash; Present</li>
+              </ul>
+              <p class="body-copy">
+                A real-time C++ pipeline that transforms a monocular camera feed into a top-down bird's
+                eye view and tracks multiple objects across frames. Uses Inverse Perspective Mapping with
+                pre-computed look-up tables for fast perspective correction, a fixed-size Eigen-based
+                Kalman Filter for smooth multi-object tracking through occlusions, and full pinhole
+                camera calibration validated against the Waymo Open Dataset.
+              </p>
+              <ul class="bullets bullets--spaced">
+                <li>
+                  Achieved a 132x speedup (425.5ms to 3.22ms, 310+ FPS) by pre-computing homography
+                  back-projections into boot-time memory-mapped LUTs via <code>cv::remap</code>,
+                  replacing per-frame IPM recalculation.
+                </li>
+                <li>
+                  Designed a heap-allocation-free 4D Kalman Filter using fixed-size Eigen3 matrices to
+                  guarantee deterministic execution in the tracking hot path, bounding target
+                  re-acquisition error to under 1.25m per frame through 500ms dynamic sensor occlusions.
+                </li>
+                <li>
+                  Built a sim-to-real calibration pipeline that derives camera focal length and pitch
+                  angle directly from unlabeled dashcam footage via horizon-line photogrammetry.
+                </li>
+              </ul>
+              <div class="card-footer-actions">
+                <a class="btn btn-secondary" href="https://github.com/ayadav348/spatial-bev-pipeline" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  View on GitHub
                 </a>
               </div>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="tag">HTML</span><span class="tag">Tailwind CSS</span>
-              <span class="tag">JavaScript</span><span class="tag">Vercel</span>
-            </div>
-            <p class="text-gray-300 text-sm">
-              Official website for the Rutgers University Origami Club, deployed with Vercel DNS
-              routing.
-            </p>
-          </div>
+            </article>
+          </section>
 
-          <div class="project-box p-6">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-semibold text-lg">This Portfolio</span>
-              <a href="https://github.com/ayadav348/ayadav348.github.io" target="_blank"
-                class="text-portfolio-accent hover:text-blue-300 text-xl transition-colors">
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="tag">HTML</span><span class="tag">Tailwind CSS</span>
-              <span class="tag">GitHub Pages</span>
-            </div>
-            <p class="text-gray-300 text-sm">Static portfolio built with Tailwind CSS, deployed via GitHub Pages.</p>
-          </div>
+          <!-- ── SPATIAL TELEMETRY ENGINE ── -->
+          <section id="spatial-telemetry" class="section" aria-labelledby="telemetry-title">
+            <header class="section-head">
+              <p class="section-eyebrow">Retrieval-Augmented AV Logs &middot; Vector DB &middot; Python</p>
+              <h2 id="telemetry-title" class="section-title">Spatial Telemetry Engine</h2>
+            </header>
 
+            <article class="card project-card">
+              <ul class="tag-list tag-list--spaced">
+                <li class="tag tag--accent">FastAPI</li><li class="tag tag--accent">PostgreSQL</li>
+                <li class="tag tag--accent">pgvector</li><li class="tag tag--accent">Ollama</li>
+                <li class="tag tag--accent">SentenceTransformers</li><li class="tag tag--accent">nuScenes</li>
+                <li class="tag tag--accent">Waymo</li><li class="tag tag--accent">June 2026 &ndash; Present</li>
+              </ul>
+              <p class="body-copy">
+                A FastAPI + PostgreSQL backend that ingests raw autonomous vehicle sensor logs from
+                nuScenes and Waymo, embeds spatial-temporal state vectors (camera extrinsics, ego
+                kinematics, 3D bounding boxes) using an in-process SentenceTransformer, and indexes
+                them with pgvector for fast similarity search. Designed for querying "what was happening
+                near this location at this time" across large AV datasets.
+              </p>
+              <ul class="bullets bullets--spaced">
+                <li>
+                  Built a fully local RAG pipeline over 3D AV scene logs with a schema-aware NL-to-SQL
+                  layer, combining sentence-transformer semantic retrieval with injection-safe
+                  PostgreSQL query generation.
+                </li>
+                <li>
+                  Designed a dataset-agnostic normalization bridge ingesting raw nuScenes (quaternion)
+                  and Waymo (yaw) telemetry into a unified coordinate schema, handling ego-relative
+                  translation and quaternion-to-yaw conversion automatically.
+                </li>
+                <li>
+                  Achieved sub-5ms query latency by indexing 384-dimensional scene embeddings with
+                  pgvector HNSW structures.
+                </li>
+              </ul>
+              <div class="card-footer-actions">
+                <a class="btn btn-secondary" href="https://github.com/ayadav348/spatial-telemetry-engine" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  View on GitHub
+                </a>
+              </div>
+            </article>
+          </section>
+          <!-- ── DRIVING SIM ── -->
+          <section id="driving-sim" class="section" aria-labelledby="driving-sim-title">
+            <header class="section-head">
+              <p class="section-eyebrow">GLSL &middot; Godot &middot; Perceptual Research</p>
+              <h2 id="driving-sim-title" class="section-title">Shader-Based Speed Perception Driving Simulator</h2>
+            </header>
+
+            <article class="card project-card">
+              <figure class="media">
+                <video controls playsinline preload="metadata" aria-label="Demo of the shader-based driving simulator">
+                  <source src="drivingsim.mp4" type="video/mp4" />
+                </video>
+              </figure>
+              <ul class="tag-list tag-list--spaced">
+                <li class="tag tag--accent">Godot</li><li class="tag tag--accent">GDScript</li>
+                <li class="tag tag--accent">GLSL</li><li class="tag tag--accent">Vertex Shaders</li>
+                <li class="tag tag--accent">Fragment Shaders</li><li class="tag tag--accent">Dec 2025</li>
+              </ul>
+              <p class="body-copy">
+                A driving simulator built in Godot that uses custom GLSL vertex and fragment shaders to
+                warp the peripheral field of view, creating a strong sense of speed without any
+                physics-based velocity change. Reduced CPU/GPU load by 50% compared with
+                physics-driven alternatives. Tested with a Logitech steering wheel and pedals to
+                validate the perceptual effect under realistic driving input.
+              </p>
+            </article>
+          </section>
+
+          <!-- ── VR WHITEBOARD ── -->
+          <section id="vr-whiteboard" class="section" aria-labelledby="vr-title">
+            <header class="section-head">
+              <p class="section-eyebrow">XR &middot; Unity &middot; Azure DevOps</p>
+              <h2 id="vr-title" class="section-title">VR Whiteboard</h2>
+            </header>
+
+            <article class="card project-card">
+              <figure class="media">
+                <video controls playsinline preload="metadata" aria-label="Demo of the VR Whiteboard app">
+                  <source src="vrwhiteboard.mp4" type="video/mp4" />
+                </video>
+              </figure>
+              <ul class="tag-list tag-list--spaced">
+                <li class="tag tag--accent">Unity</li><li class="tag tag--accent">C#</li>
+                <li class="tag tag--accent">OpenXR</li><li class="tag tag--accent">Oculus</li>
+                <li class="tag tag--accent">Azure DevOps</li><li class="tag tag--accent">Aug 2025</li>
+              </ul>
+              <p class="body-copy">
+                An immersive VR drawing and note-taking app built in Unity with OpenXR, deployable on
+                standalone headsets. Features real-time line smoothing via pixel interpolation for
+                natural-feeling strokes, with an Azure DevOps CI/CD pipeline handling automated builds
+                and regression tests.
+              </p>
+            </article>
+          </section>
+
+          <!-- ── DOWN TO THE WIRE ── -->
+          <section id="down-to-the-wire" class="section" aria-labelledby="dtw-title">
+            <header class="section-head">
+              <p class="section-eyebrow">Multiplayer FPS &middot; Godot</p>
+              <h2 id="dtw-title" class="section-title">Down To The Wire</h2>
+            </header>
+
+            <article class="card project-card">
+              <figure class="media">
+                <video controls playsinline preload="metadata" aria-label="Demo of Down To The Wire">
+                  <source src="dtw.mp4" type="video/mp4" />
+                </video>
+              </figure>
+              <ul class="tag-list tag-list--spaced">
+                <li class="tag tag--accent">Godot</li><li class="tag tag--accent">GDScript</li>
+                <li class="tag tag--accent">Multiplayer</li><li class="tag tag--accent">Networking</li>
+              </ul>
+              <p class="body-copy">
+                Multiplayer first-person shooter built with Godot Engine, featuring networked player
+                movement, hit detection, and real-time game state synchronization.
+              </p>
+            </article>
+          </section>
+
+          <!-- ── CANON PHYSICS DEMO ── -->
+          <section id="canon-physics-demo" class="section" aria-labelledby="canon-title">
+            <header class="section-head">
+              <p class="section-eyebrow">WebGL &middot; Three.js &middot; Interactive</p>
+              <h2 id="canon-title" class="section-title">Canon Physics Demo</h2>
+            </header>
+
+            <article class="card project-card">
+              <ul class="tag-list tag-list--spaced">
+                <li class="tag tag--accent">JavaScript</li><li class="tag tag--accent">Three.js</li>
+                <li class="tag tag--accent">WebGL</li><li class="tag tag--accent">dat.GUI</li>
+              </ul>
+              <p class="body-copy">
+                4-camera split-screen WebGL physics simulation featuring two player-controlled cannons
+                (WASD + IJKL), elastic cannonball collision detection, explosion particle systems, and
+                real-time dat.GUI controls for angle, speed, and firing.
+              </p>
+              <div class="card-footer-actions">
+                <a class="btn btn-primary" href="CanonPhysicsSimulation/index.html" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-play"></use></svg>
+                  Play Now!
+                </a>
+              </div>
+            </article>
+          </section>
+
+          <!-- ── WEBSITES & TOOLS ── -->
+          <section id="websites" class="section" aria-labelledby="websites-title">
+            <header class="section-head">
+              <p class="section-eyebrow">Published &amp; Deployed</p>
+              <h2 id="websites-title" class="section-title">Websites &amp; Tools</h2>
+            </header>
+
+            <div class="card-grid">
+              <article class="card project-card">
+                <div class="card-top">
+                  <h3 class="card-title">RU Origami Club Website</h3>
+                  <div class="card-actions">
+                    <a class="icon-btn" href="https://www.ruorigamiclub.org" target="_blank" rel="noopener noreferrer" aria-label="RU Origami Club website (opens in new tab)" title="Visit website">
+                      <svg class="icon" aria-hidden="true"><use href="#icon-globe"></use></svg>
+                    </a>
+                    <a class="icon-btn" href="https://github.com/ayadav348/origamiclub" target="_blank" rel="noopener noreferrer" aria-label="RU Origami Club on GitHub (opens in new tab)" title="View on GitHub">
+                      <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+                    </a>
+                  </div>
+                </div>
+                <ul class="tag-list tag-list--spaced">
+                  <li class="tag tag--accent">HTML</li><li class="tag tag--accent">Tailwind CSS</li>
+                  <li class="tag tag--accent">JavaScript</li><li class="tag tag--accent">Vercel</li>
+                </ul>
+                <p class="body-copy">
+                  Official website for the Rutgers University Origami Club, deployed with Vercel DNS
+                  routing.
+                </p>
+              </article>
+
+              <article class="card project-card">
+                <div class="card-top">
+                  <h3 class="card-title">This Portfolio</h3>
+                  <div class="card-actions">
+                    <a class="icon-btn" href="https://github.com/ayadav348/ayadav348.github.io" target="_blank" rel="noopener noreferrer" aria-label="This portfolio on GitHub (opens in new tab)" title="View on GitHub">
+                      <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+                    </a>
+                  </div>
+                </div>
+                <ul class="tag-list tag-list--spaced">
+                  <li class="tag tag--accent">HTML</li><li class="tag tag--accent">Tailwind CSS</li>
+                  <li class="tag tag--accent">GitHub Pages</li>
+                </ul>
+                <p class="body-copy">
+                  Static portfolio built with Tailwind CSS, deployed via GitHub Pages.
+                </p>
+              </article>
+            </div>
+          </section>
+          <!-- ── MORE PROJECTS ── -->
+          <section id="projects" class="section" aria-labelledby="projects-title">
+            <header class="section-head">
+              <p class="section-eyebrow">Graphics, Systems &amp; Earlier Work</p>
+              <h2 id="projects-title" class="section-title">More Projects</h2>
+            </header>
+
+            <div class="card-grid">
+              <article class="card mini-card">
+                <div class="card-top">
+                  <h3 class="card-title">Alpha Compositer</h3>
+                  <a class="icon-btn" href="https://github.com/ayadav348/AlphaCompositer" target="_blank" rel="noopener noreferrer" aria-label="Alpha Compositer on GitHub (opens in new tab)" title="View on GitHub">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  </a>
+                </div>
+                <ul class="tag-list tag-list--spaced">
+                  <li class="tag tag--accent">C++</li><li class="tag tag--accent">OpenGL</li>
+                  <li class="tag tag--accent">Image Processing</li>
+                </ul>
+                <p class="body-copy">Image overlayer with alpha blending.</p>
+              </article>
+
+              <article class="card mini-card">
+                <div class="card-top">
+                  <h3 class="card-title">2D and 3D Koch Snowflake</h3>
+                  <a class="icon-btn" href="https://github.com/ayadav348/KochSnowflake" target="_blank" rel="noopener noreferrer" aria-label="2D and 3D Koch Snowflake on GitHub (opens in new tab)" title="View on GitHub">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  </a>
+                </div>
+                <ul class="tag-list tag-list--spaced">
+                  <li class="tag tag--accent">C++</li><li class="tag tag--accent">OpenGL</li>
+                  <li class="tag tag--accent">Fractals</li>
+                </ul>
+                <p class="body-copy">Recursive Koch Snowflake generation in 2D and 3D using OpenGL.</p>
+              </article>
+
+              <article class="card mini-card">
+                <div class="card-top">
+                  <h3 class="card-title">C Number System Converter</h3>
+                  <a class="icon-btn" href="https://github.com/ayadav348/CNumberSystemConverter" target="_blank" rel="noopener noreferrer" aria-label="C Number System Converter on GitHub (opens in new tab)" title="View on GitHub">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  </a>
+                </div>
+                <ul class="tag-list tag-list--spaced">
+                  <li class="tag tag--accent">C</li><li class="tag tag--accent">Systems</li>
+                </ul>
+                <p class="body-copy">Converts between Binary, One&rsquo;s Complement, Two&rsquo;s Complement, Decimal, Signed Magnitude, and IEEE&nbsp;754.</p>
+              </article>
+
+              <article class="card mini-card">
+                <div class="card-top">
+                  <h3 class="card-title">4-Bit Number Counter</h3>
+                  <a class="icon-btn" href="https://circuitverse.org/users/304806/projects/4bitcounter-add6b9f1-3489-44b6-8ed4-779c10b4c54a" target="_blank" rel="noopener noreferrer" aria-label="4-Bit Number Counter on CircuitVerse (opens in new tab)" title="Open in CircuitVerse">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+                  </a>
+                </div>
+                <ul class="tag-list tag-list--spaced">
+                  <li class="tag tag--accent">CircuitVerse</li><li class="tag tag--accent">Digital Logic</li>
+                </ul>
+                <p class="body-copy">Visual circuit with LED display; 4-bit binary timer input. Built in CircuitVerse.</p>
+              </article>
+
+              <article class="card mini-card">
+                <div class="card-top">
+                  <h3 class="card-title">Finite State Machine</h3>
+                  <a class="icon-btn" href="https://circuitverse.org/users/304806/projects/finitestatemachine" target="_blank" rel="noopener noreferrer" aria-label="Finite State Machine on CircuitVerse (opens in new tab)" title="Open in CircuitVerse">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+                  </a>
+                </div>
+                <ul class="tag-list tag-list--spaced">
+                  <li class="tag tag--accent">CircuitVerse</li><li class="tag tag--accent">Digital Logic</li>
+                </ul>
+                <p class="body-copy">FSM tracking x&nbsp;mod&nbsp;8, updating state from a 1-bit input via decoder and logic gates.</p>
+              </article>
+
+              <article class="card mini-card">
+                <div class="card-top">
+                  <h3 class="card-title">Weather App</h3>
+                  <a class="icon-btn" href="https://github.com/ayadav348/WeatherProject" target="_blank" rel="noopener noreferrer" aria-label="Weather App on GitHub (opens in new tab)" title="View on GitHub">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  </a>
+                </div>
+                <ul class="tag-list tag-list--spaced">
+                  <li class="tag tag--accent">Java</li><li class="tag tag--accent">Android</li>
+                </ul>
+                <p class="body-copy">Android app that returns weather data for a user-supplied ZIP code.</p>
+              </article>
+
+              <article class="card mini-card">
+                <div class="card-top">
+                  <h3 class="card-title">Hyrule Compendium</h3>
+                  <a class="icon-btn" href="https://github.com/ayadav348/HyruleCompendium" target="_blank" rel="noopener noreferrer" aria-label="Hyrule Compendium on GitHub (opens in new tab)" title="View on GitHub">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  </a>
+                </div>
+                <ul class="tag-list tag-list--spaced">
+                  <li class="tag tag--accent">Java</li><li class="tag tag--accent">Android</li>
+                  <li class="tag tag--accent">Firebase</li>
+                </ul>
+                <p class="body-copy">Android app that searches Breath of the Wild data via a public API and persists results in Firebase.</p>
+              </article>
+
+              <article class="card mini-card">
+                <div class="card-top">
+                  <h3 class="card-title">GPS Distance Finder</h3>
+                  <a class="icon-btn" href="https://github.com/ayadav348/GPSDistanceCalculator" target="_blank" rel="noopener noreferrer" aria-label="GPS Distance Finder on GitHub (opens in new tab)" title="View on GitHub">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  </a>
+                </div>
+                <ul class="tag-list tag-list--spaced">
+                  <li class="tag tag--accent">Java</li><li class="tag tag--accent">Android</li>
+                  <li class="tag tag--accent">GPS</li>
+                </ul>
+                <p class="body-copy">Android app that calculates the distance between two user-selected locations.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ── ACTIVITIES ── -->
+          <section id="activities" class="section" aria-labelledby="activities-title">
+            <header class="section-head">
+              <p class="section-eyebrow">Campus &amp; Community</p>
+              <h2 id="activities-title" class="section-title">Activities &amp; Leadership</h2>
+            </header>
+
+            <article class="card job-card">
+              <div class="card-head">
+                <h3 class="card-title">Web Developer &amp; Board Member</h3>
+                <p class="card-meta">
+                  <span class="org">@ RU Origami Club</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Sep 2024 &ndash; Present</span>
+                  <span aria-hidden="true">·</span>
+                  <span>New Brunswick, NJ</span>
+                </p>
+              </div>
+              <p class="body-copy">
+                Designed and deployed
+                <a class="text-link" href="https://www.ruorigamiclub.org" target="_blank" rel="noopener noreferrer">ruorigamiclub.org</a>
+                using HTML, Tailwind CSS, JavaScript, and Vercel DNS routing.
+              </p>
+            </article>
+
+            <article class="card affiliations-card">
+              <h3 class="subheading">Affiliations</h3>
+              <ul class="tag-list">
+                <li class="tag tag--accent">oSTEM</li>
+                <li class="tag tag--accent">Rewriting the Code</li>
+                <li class="tag tag--accent">CodePath SWE Track</li>
+                <li class="tag tag--accent">Rutgers IEEE</li>
+                <li class="tag tag--accent">RUSLUG</li>
+                <li class="tag tag--accent">Out in Tech</li>
+              </ul>
+            </article>
+          </section>
+
+          <footer class="site-footer">
+            <p>&copy; 2026 A Yadav</p>
+            <a class="footer-top-link" href="#top">
+              Back to top
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
+            </a>
+          </footer>
         </div>
-      </section>
-
-      <!-- ── MORE PROJECTS ── -->
-      <section id="projects" class="mb-16">
-        <h2 class="text-3xl font-bold mb-1 text-white">More Projects</h2>
-        <p class="section-sub">Graphics, Systems &amp; Earlier Work</p>
-        <ul class="grid gap-4">
-
-          <li class="project-box p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-semibold">Alpha Compositer</span>
-              <a href="https://github.com/ayadav348/AlphaCompositer" target="_blank"
-                class="text-portfolio-accent hover:text-blue-300 text-lg transition-colors">
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-2">
-              <span class="tag">C++</span><span class="tag">OpenGL</span>
-              <span class="tag">Image Processing</span>
-            </div>
-            <p class="text-gray-300 text-sm">Image overlayer with alpha blending.</p>
-          </li>
-
-          <li class="project-box p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-semibold">2D and 3D Koch Snowflake</span>
-              <a href="https://github.com/ayadav348/KochSnowflake" target="_blank"
-                class="text-portfolio-accent hover:text-blue-300 text-lg transition-colors">
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-2">
-              <span class="tag">C++</span><span class="tag">OpenGL</span>
-              <span class="tag">Fractals</span>
-            </div>
-            <p class="text-gray-300 text-sm">Recursive Koch Snowflake generation in 2D and 3D using OpenGL.</p>
-          </li>
-
-          <li class="project-box p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-semibold">C Number System Converter</span>
-              <a href="https://github.com/ayadav348/CNumberSystemConverter" target="_blank"
-                class="text-portfolio-accent hover:text-blue-300 text-lg transition-colors">
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-2">
-              <span class="tag">C</span><span class="tag">Systems</span>
-            </div>
-            <p class="text-gray-300 text-sm">Converts between Binary, One&rsquo;s Complement, Two&rsquo;s Complement, Decimal, Signed Magnitude, and IEEE&nbsp;754.</p>
-          </li>
-
-          <li class="project-box p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-semibold">4-Bit Number Counter</span>
-              <a href="https://circuitverse.org/users/304806/projects/4bitcounter-add6b9f1-3489-44b6-8ed4-779c10b4c54a"
-                target="_blank"
-                class="text-portfolio-accent hover:text-blue-300 text-lg transition-colors">
-                <i class="fa-solid fa-window-restore"></i>
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-2">
-              <span class="tag">CircuitVerse</span><span class="tag">Digital Logic</span>
-            </div>
-            <p class="text-gray-300 text-sm">Visual circuit with LED display; 4-bit binary timer input. Built in CircuitVerse.</p>
-          </li>
-
-          <li class="project-box p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-semibold">Finite State Machine</span>
-              <a href="https://circuitverse.org/users/304806/projects/finitestatemachine"
-                target="_blank"
-                class="text-portfolio-accent hover:text-blue-300 text-lg transition-colors">
-                <i class="fa-solid fa-window-restore"></i>
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-2">
-              <span class="tag">CircuitVerse</span><span class="tag">Digital Logic</span>
-            </div>
-            <p class="text-gray-300 text-sm">FSM tracking x&nbsp;mod&nbsp;8, updating state from a 1-bit input via decoder and logic gates.</p>
-          </li>
-
-          <li class="project-box p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-semibold">Weather App</span>
-              <a href="https://github.com/ayadav348/WeatherProject" target="_blank"
-                class="text-portfolio-accent hover:text-blue-300 text-lg transition-colors">
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-2">
-              <span class="tag">Java</span><span class="tag">Android</span>
-            </div>
-            <p class="text-gray-300 text-sm">Android app that returns weather data for a user-supplied ZIP code.</p>
-          </li>
-
-          <li class="project-box p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-semibold">Hyrule Compendium</span>
-              <a href="https://github.com/ayadav348/HyruleCompendium" target="_blank"
-                class="text-portfolio-accent hover:text-blue-300 text-lg transition-colors">
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-2">
-              <span class="tag">Java</span><span class="tag">Android</span>
-              <span class="tag">Firebase</span>
-            </div>
-            <p class="text-gray-300 text-sm">Android app that searches Breath of the Wild data via a public API and persists results in Firebase.</p>
-          </li>
-
-          <li class="project-box p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-semibold">GPS Distance Finder</span>
-              <a href="https://github.com/ayadav348/GPSDistanceCalculator" target="_blank"
-                class="text-portfolio-accent hover:text-blue-300 text-lg transition-colors">
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-2">
-              <span class="tag">Java</span><span class="tag">Android</span>
-              <span class="tag">GPS</span>
-            </div>
-            <p class="text-gray-300 text-sm">Android app that calculates the distance between two user-selected locations.</p>
-          </li>
-
-        </ul>
-      </section>
-
-      <!-- ── ACTIVITIES ── -->
-      <section id="activities" class="mb-16">
-        <h2 class="text-3xl font-bold mb-1 text-white">Activities &amp; Leadership</h2>
-        <p class="section-sub">Campus &amp; Community</p>
-
-        <div class="job-box mb-5">
-          <div class="mb-1">
-            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <span class="text-base font-semibold text-white">Web Developer &amp; Board Member</span>
-              <span class="text-portfolio-accent font-medium text-sm">@ RU Origami Club</span>
-            </div>
-            <p class="text-gray-500 text-xs mt-0.5">Sep 2024 &ndash; Present &middot; New Brunswick, NJ</p>
-          </div>
-          <p class="text-gray-300 text-sm mt-2">
-            Designed and deployed
-            <a href="https://www.ruorigamiclub.org" target="_blank"
-              class="text-portfolio-accent underline hover:text-blue-300">ruorigamiclub.org</a>
-            using HTML, Tailwind CSS, JavaScript, and Vercel DNS routing.
-          </p>
-        </div>
-
-        <div class="project-box p-5">
-          <p class="text-sm font-semibold text-gray-300 mb-3">Affiliations</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="tag">oSTEM</span>
-            <span class="tag">Rewriting the Code</span>
-            <span class="tag">CodePath SWE Track</span>
-            <span class="tag">Rutgers IEEE</span>
-            <span class="tag">RUSLUG</span>
-            <span class="tag">Out in Tech</span>
-          </div>
-        </div>
-      </section>
-
-    </main>
+      </main>
+    </div>
 
     <script>
-      // ── scroll-spy (listens on the scrollable main container) ──
-      const mainEl = document.getElementById('main-scroll');
+      // ── Theme toggle ──
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeColorMeta = document.getElementById("theme-color");
 
-      mainEl.addEventListener('scroll', () => {
-        const sections  = mainEl.querySelectorAll('section');
-        const navLinks  = document.querySelectorAll('.nav-link');
-        let current = '';
+      function applyTheme(theme) {
+        root.dataset.theme = theme;
+        const isLight = theme === "light";
+        const nextLabel = isLight ? "Switch to dark theme" : "Switch to light theme";
+        themeToggle.setAttribute("aria-label", nextLabel);
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute("content", isLight ? "#f4f7fc" : "#070b14");
+        }
+      }
 
-        sections.forEach(sec => {
-          // offsetTop is relative to the offsetParent (main), so compare with scrollTop
-          if (mainEl.scrollTop >= sec.offsetTop - 140) {
-            current = sec.id;
+      applyTheme(root.dataset.theme === "light" ? "light" : "dark");
+
+      themeToggle.addEventListener("click", () => {
+        const next = root.dataset.theme === "light" ? "dark" : "light";
+        applyTheme(next);
+        try {
+          localStorage.setItem("theme", next);
+        } catch (e) {
+          /* storage may be unavailable; theme still applies for this session */
+        }
+      });
+
+      // ── Mobile navigation drawer ──
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menu-btn");
+      const closeBtn = document.getElementById("close-btn");
+      const backdrop = document.getElementById("backdrop");
+      const mobileQuery = window.matchMedia("(max-width: 960px)");
+
+      function setMenu(open, restoreFocus = true) {
+        if (!mobileQuery.matches) return;
+        sidebar.classList.toggle("is-open", open);
+        backdrop.classList.toggle("is-open", open);
+        document.body.classList.toggle("nav-open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+
+        if (open) {
+          closeBtn.focus();
+        } else if (
+          restoreFocus &&
+          (document.activeElement === closeBtn || sidebar.contains(document.activeElement))
+        ) {
+          menuBtn.focus();
+        }
+      }
+
+      menuBtn.addEventListener("click", () => {
+        setMenu(!sidebar.classList.contains("is-open"));
+      });
+      closeBtn.addEventListener("click", () => setMenu(false));
+      backdrop.addEventListener("click", () => setMenu(false));
+
+      sidebar.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", () => setMenu(false));
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && sidebar.classList.contains("is-open")) {
+          setMenu(false);
+        }
+      });
+
+      // Keep keyboard focus inside the open drawer.
+      sidebar.addEventListener("keydown", (event) => {
+        if (event.key !== "Tab" || !sidebar.classList.contains("is-open")) return;
+        const focusables = sidebar.querySelectorAll('a[href], button:not([disabled])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+
+      mobileQuery.addEventListener("change", (event) => {
+        if (!event.matches) {
+          sidebar.classList.remove("is-open");
+          backdrop.classList.remove("is-open");
+          document.body.classList.remove("nav-open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.setAttribute("aria-label", "Open navigation menu");
+        }
+      });
+
+      // ── Scroll-spy (window scroll, throttled with rAF) ──
+      const sections = Array.from(document.querySelectorAll("main section[id]"));
+      const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+      let spyTicking = false;
+
+      function updateActiveNav() {
+        if (!sections.length) return;
+        const offset = mobileQuery.matches ? 120 : 140;
+        let current = sections[0].id;
+
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= offset) {
+            current = section.id;
           }
-        });
+        }
 
-        navLinks.forEach(link => {
-          link.classList.toggle('active-link',
-            link.getAttribute('href') === `#${current}`);
-        });
-      });
+        const nearBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (nearBottom) current = sections[sections.length - 1].id;
 
-      // ── smooth-scroll anchors inside main ──
-      document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', e => {
-          const targetId = link.getAttribute('href').slice(1);
-          const target   = document.getElementById(targetId);
-          if (target) {
-            e.preventDefault();
-            mainEl.scrollTo({ top: target.offsetTop - 32, behavior: 'smooth' });
-          }
-        });
-      });
+        for (const link of navLinks) {
+          const isActive = link.getAttribute("href") === "#" + current;
+          link.classList.toggle("is-active", isActive);
+          if (isActive) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        }
+      }
 
-      // ── mobile sidebar toggle ──
-      const sidebar       = document.getElementById('sidebar');
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const closeMenuBtn  = document.getElementById('close-menu-btn');
-
-      const toggleSidebar = () => sidebar.classList.toggle('-translate-x-full');
-
-      mobileMenuBtn.addEventListener('click', toggleSidebar);
-      closeMenuBtn.addEventListener('click',  toggleSidebar);
-
-      document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-          if (window.innerWidth < 768) sidebar.classList.add('-translate-x-full');
-        });
-      });
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (spyTicking) return;
+          spyTicking = true;
+          requestAnimationFrame(() => {
+            updateActiveNav();
+            spyTicking = false;
+          });
+        },
+        { passive: true }
+      );
+      window.addEventListener("resize", updateActiveNav);
+      updateActiveNav();
     </script>
+  </body>
+</html>
+        </div>
+      </main>
+    </div>
   </body>
 </html>
